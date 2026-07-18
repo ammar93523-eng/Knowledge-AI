@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Knowledge AI — منصة المعلّم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal-dark: #0A4A48;
+    --teal: #0F6E6B;
+    --teal-light: #EAF3F2;
+    --olive: #6B7B3C;
+    --gold: #C9A227;
+    --gold-soft: #F3E6B8;
+    --cream: #FBFAF7;
+    --ink: #16221F;
+    --muted: #6B7B78;
+    --border: #E1E8E6;
+    --danger: #B3261E;
+    --radius: 14px;
+    --shadow: 0 4px 18px rgba(15, 110, 107, 0.09);
+  }
+  [data-theme="dark"] {
+    --teal-dark: #06302E;
+    --teal-light: #123B39;
+    --cream: #0B1615;
+    --ink: #EAF3F2;
+    --muted: #9BB2AF;
+    --border: #1F3634;
+    --shadow: 0 4px 18px rgba(0,0,0,0.35);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    transition: background .25s ease, color .25s ease;
+  }
+  h1, h2, h3, .display { font-family: 'Lora', Georgia, serif; }
+  ::selection { background: var(--gold-soft); }
+  a { color: inherit; }
+  button { font-family: inherit; cursor: pointer; }
+
+  .app { display: flex; min-height: 100vh; }
+
+  /* Sidebar */
+  .sidebar {
+    width: 250px; flex-shrink: 0;
+    background: var(--teal-dark);
+    color: #EFF6F5;
+    display: flex; flex-direction: column;
+    padding: 22px 16px;
+    position: sticky; top: 0; height: 100vh;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 4px 6px 22px; }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(155deg, var(--gold) 0%, #E8C558 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Lora', serif; font-weight: 700; color: var(--teal-dark); font-size: 18px;
+    position: relative;
+  }
+  .brand-mark::after {
+    content: ""; position: absolute; top: 0; right: 0;
+    width: 0; height: 0;
+    border-style: solid;
+    border-width: 0 10px 10px 0;
+    border-color: transparent rgba(10,74,72,.35) transparent transparent;
+    border-top-right-radius: 3px;
+  }
+  .brand-text { line-height: 1.15; }
+  .brand-text b { font-size: 15px; display: block; font-family: 'Lora', serif; }
+  .brand-text span { font-size: 11px; color: #9FC7C3; }
+
+  .nav-group { margin-top: 6px; }
+  .nav-label { font-size: 10.5px; letter-spacing: .08em; color: #6FA39E; text-transform: uppercase; margin: 18px 10px 8px; }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 10px; margin-bottom: 3px;
+    color: #D7EAE8; text-decoration: none; font-size: 14px; border: none; background: none;
+    width: 100%; text-align: right;
+  }
+  .nav-item:hover { background: rgba(255,255,255,.06); }
+  .nav-item.active { background: rgba(201,162,39,0.16); color: var(--gold); font-weight: 600; }
+  .nav-icon { font-size: 16px; width: 20px; text-align: center; }
+
+  .sidebar-footer {
+    margin-top: auto; padding: 12px 10px 4px; font-size: 11px; color: #6FA39E; border-top: 1px solid rgba(255,255,255,.08);
+  }
+
+  /* Main */
+  .main { flex: 1; min-width: 0; padding: 28px 34px 60px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; flex-wrap: wrap; gap: 14px; }
+  .page-title { font-size: 26px; font-weight: 700; margin: 0; }
+  .page-sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+  .profile-chip {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--teal-light); border: 1px solid var(--border);
+    padding: 7px 14px 7px 8px; border-radius: 999px; font-size: 13px;
+  }
+  .profile-avatar {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--teal); color: #fff; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px; font-family: 'Lora', serif;
+  }
+  .theme-btn {
+    border: 1px solid var(--border); background: var(--teal-light); color: var(--ink);
+    width: 38px; height: 38px; border-radius: 50%; font-size: 16px;
+  }
+
+  /* Cards / grid */
+  .grid { display: grid; gap: 16px; }
+  .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 900px) {
+    .grid.cols-3, .grid.cols-2 { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+  }
+
+  .stat-card {
+    background: var(--teal-light); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+  .stat-num { font-family: 'Lora', serif; font-size: 30px; font-weight: 700; color: var(--teal); }
+  .stat-label { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  .section-title { font-size: 18px; font-weight: 700; margin: 30px 0 14px; font-family: 'Lora', serif; }
+
+  /* Prompt cards with "graded corner" signature */
+  .prompt-card {
+    position: relative;
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 18px 16px; box-shadow: var(--shadow); overflow: hidden;
+  }
+  [data-theme="dark"] .prompt-card { background: #0F201F; }
+  .prompt-card::before {
+    content: ""; position: absolute; top: 0; left: 0;
+    width: 0; height: 0;
+    border-style: solid; border-width: 22px 22px 0 0;
+    border-color: var(--gold-soft) transparent transparent transparent;
+  }
+  [data-theme="dark"] .prompt-card::before { border-color: #2C3F2A transparent transparent transparent; }
+  .prompt-tag {
+    display: inline-block; font-size: 11px; font-weight: 600; color: var(--olive);
+    background: rgba(107,123,60,0.12); padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .prompt-title { font-weight: 700; font-size: 15px; margin: 0 0 6px; font-family: 'Lora', serif; }
+  .prompt-body { font-size: 13.2px; color: var(--muted); line-height: 1.55; margin: 0 0 14px; }
+  .prompt-actions { display: flex; gap: 8px; align-items: center; }
+  .btn {
+    border: none; border-radius: 9px; padding: 8px 13px; font-size: 12.5px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-primary:hover { background: var(--teal-dark); }
+  .btn-ghost { background: var(--teal-light); color: var(--teal-dark); }
+  .btn-gold { background: var(--gold); color: var(--teal-dark); }
+  .fav-btn {
+    margin-right: auto; background: none; border: none; font-size: 18px; color: #C9CFCE; padding: 4px;
+  }
+  .fav-btn.active { color: var(--gold); }
+
+  .search-row { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+  .search-input {
+    flex: 1; min-width: 200px; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border);
+    font-size: 14px; background: #fff; color: var(--ink);
+  }
+  [data-theme="dark"] .search-input { background: #0F201F; }
+  .filter-chip {
+    padding: 9px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff;
+    font-size: 13px; color: var(--muted);
+  }
+  [data-theme="dark"] .filter-chip { background: #0F201F; }
+  .filter-chip.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+  .panel {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 24px; box-shadow: var(--shadow);
+  }
+  [data-theme="dark"] .panel { background: #0F201F; }
+  label.field-label { font-size: 12.5px; font-weight: 600; color: var(--muted); display: block; margin: 14px 0 6px; }
+  input[type=text], input[type=number], select, textarea {
+    width: 100%; padding: 11px 13px; border-radius: 9px; border: 1px solid var(--border);
+    font-size: 14px; font-family: inherit; background: #fff; color: var(--ink);
+  }
+  [data-theme="dark"] input, [data-theme="dark"] select, [data-theme="dark"] textarea { background: #0B1615; }
+  textarea { resize: vertical; min-height: 90px; }
+
+  .output-box {
+    margin-top: 18px; background: var(--teal-light); border: 1px dashed var(--teal);
+    border-radius: 12px; padding: 18px; font-size: 14px; line-height: 1.7; white-space: pre-wrap;
+    max-height: 420px; overflow-y: auto;
+  }
+  .loading-dots span { animation: blink 1.4s infinite; }
+  .loading-dots span:nth-child(2) { animation-delay: .2s; }
+  .loading-dots span:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%,80%,100%{opacity:.25} 40%{opacity:1} }
+
+  /* Timer */
+  .timer-display {
+    font-family: 'Lora', serif; font-size: 84px; font-weight: 700; text-align: center;
+    color: var(--teal-dark); margin: 20px 0 6px; letter-spacing: 2px;
+  }
+  [data-theme="dark"] .timer-display { color: var(--gold); }
+  .timer-presets { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 18px 0; }
+  .preset-btn {
+    padding: 9px 18px; border-radius: 999px; border: 1px solid var(--border); background: var(--teal-light);
+    font-size: 13.5px; font-weight: 600; color: var(--teal-dark);
+  }
+  .timer-controls { display: flex; gap: 10px; justify-content: center; margin-top: 8px; }
+  .timer-controls .btn { padding: 12px 26px; font-size: 14px; }
+
+  .empty-state { text-align: center; padding: 60px 20px; color: var(--muted); }
+  .empty-state .icon { font-size: 40px; margin-bottom: 10px; }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--teal-dark); color: #fff; padding: 12px 22px; border-radius: 999px;
+    font-size: 13.5px; box-shadow: var(--shadow); z-index: 200; opacity: 0; transition: opacity .25s ease;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; }
+
+  .page { display: none; }
+  .page.active { display: block; animation: fadein .25s ease; }
+  @keyframes fadein { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .designer-card {
+    display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+    background: linear-gradient(120deg, var(--teal-dark) 0%, var(--teal) 100%);
+    border-radius: var(--radius); padding: 26px 28px; margin-bottom: 26px; color: #fff;
+    box-shadow: var(--shadow);
+  }
+  .designer-avatar {
+    width: 76px; height: 76px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(155deg, var(--gold) 0%, #E8C558 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Lora', serif; font-weight: 700; font-size: 28px; color: var(--teal-dark);
+  }
+  .designer-info { flex: 1; min-width: 240px; }
+  .designer-name { font-family: 'Lora', serif; font-size: 22px; font-weight: 700; margin: 0 0 3px; }
+  .designer-role { font-size: 13.5px; color: #BFE3E0; margin: 0 0 12px; }
+  .designer-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .designer-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 500;
+  }
+  .designer-badge .dot { color: var(--gold); font-size: 14px; }
+
+  /* AI Tools directory */
+  .tool-card {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
+  }
+  [data-theme="dark"] .tool-card { background: #0F201F; }
+  .tool-icon {
+    width: 42px; height: 42px; border-radius: 11px; background: var(--teal-light);
+    display: flex; align-items: center; justify-content: center; font-size: 21px;
+  }
+  .tool-name { font-family: 'Lora', serif; font-weight: 700; font-size: 15.5px; }
+  .tool-desc { font-size: 12.8px; color: var(--muted); line-height: 1.5; flex: 1; }
+  .tool-link {
+    align-self: flex-start; text-decoration: none; background: var(--teal); color: #fff;
+    padding: 8px 14px; border-radius: 9px; font-size: 12.5px; font-weight: 600;
+  }
+  .tool-link:hover { background: var(--teal-dark); }
+
+  /* Game hub */
+  .game-hub-card {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px; box-shadow: var(--shadow); cursor: pointer;
+  }
+  [data-theme="dark"] .game-hub-card { background: #0F201F; }
+  .game-hub-card:hover { border-color: var(--teal); }
+
+  /* Memory match */
+  .memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+  @media (max-width: 700px) { .memory-grid { grid-template-columns: repeat(2, 1fr); } }
+  .memory-card {
+    aspect-ratio: 1.1/1; border-radius: 12px; background: var(--teal);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 12.5px; font-weight: 600; text-align: center; padding: 8px; cursor: pointer;
+    box-shadow: var(--shadow); user-select: none; line-height: 1.35;
+  }
+  .memory-card.flipped { background: #fff; color: var(--ink); border: 2px solid var(--gold); }
+  [data-theme="dark"] .memory-card.flipped { background: #16302E; }
+  .memory-card.matched { background: var(--teal-light); color: var(--olive); border: 2px solid var(--olive); opacity: .75; cursor: default; }
+  .memory-stats { display: flex; gap: 22px; justify-content: center; margin: 14px 0; font-size: 13.5px; color: var(--muted); }
+  .memory-stats b { color: var(--ink); font-family: 'Lora', serif; font-size: 16px; }
+
+  /* Quiz game */
+  .quiz-progress { height: 7px; background: var(--teal-light); border-radius: 999px; overflow: hidden; margin-bottom: 18px; }
+  .quiz-progress-bar { height: 100%; background: var(--gold); transition: width .3s ease; }
+  .quiz-question { font-family: 'Lora', serif; font-size: 19px; font-weight: 700; margin-bottom: 18px; }
+  .quiz-option {
+    display: block; width: 100%; text-align: right; padding: 13px 16px; margin-bottom: 10px;
+    border: 1px solid var(--border); border-radius: 10px; background: #fff; font-size: 14px; color: var(--ink);
+  }
+  [data-theme="dark"] .quiz-option { background: #0B1615; }
+  .quiz-option:hover { border-color: var(--teal); }
+  .quiz-option.correct { background: #E5F5E8; border-color: #1B7A3D; color: #1B7A3D; font-weight: 600; }
+  .quiz-option.wrong { background: #FBEAEA; border-color: #B3261E; color: #B3261E; font-weight: 600; }
+  .quiz-score-screen { text-align: center; padding: 30px 10px; }
+  .quiz-score-num { font-family: 'Lora', serif; font-size: 52px; font-weight: 700; color: var(--teal); }
+</style>
+</head>
+<body data-theme="light">
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">K</div>
+      <div class="brand-text"><b>Knowledge AI</b><span>منصة المعلّم لكل المواد</span></div>
+    </div>
+
+    <nav class="nav-group">
+      <button class="nav-item active" data-page="dashboard"><span class="nav-icon">🏠</span> لوحة التحكم</button>
+      <button class="nav-item" data-page="library"><span class="nav-icon">🎯</span> مكتبة الـ Prompts</button>
+      <button class="nav-item" data-page="generator"><span class="nav-icon">🧠</span> AI Generator</button>
+      <button class="nav-item" data-page="ai-tools"><span class="nav-icon">🤖</span> أدوات الذكاء الاصطناعي</button>
+      <button class="nav-item" data-page="activities"><span class="nav-icon">🎨</span> الأنشطة التفاعلية</button>
+      <button class="nav-item" data-page="games"><span class="nav-icon">🎮</span> الألعاب التعليمية</button>
+      <button class="nav-item" data-page="quiz"><span class="nav-icon">❓</span> مولّد الاختبارات</button>
+      <button class="nav-item" data-page="timer"><span class="nav-icon">⏱</span> مؤقّت الحصة</button>
+      <button class="nav-item" data-page="favorites"><span class="nav-icon">⭐</span> المفضلة</button>
+    </nav>
+
+    <div class="nav-label">الإعدادات</div>
+    <nav class="nav-group">
+      <button class="nav-item" data-page="settings"><span class="nav-icon">⚙️</span> الملف الشخصي</button>
+    </nav>
+
+    <div class="sidebar-footer">Knowledge AI © 2026<br>يعمل بالكامل من متصفحك</div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 class="page-title" id="pageTitle">لوحة التحكم</h1>
+        <div class="page-sub" id="pageSub">أهلاً بيك من جديد 👋</div>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button class="theme-btn" id="themeToggle" title="تبديل المظهر">🌙</button>
+        <div class="profile-chip">
+          <div class="profile-avatar" id="avatarInitial">A</div>
+          <div>
+            <div style="font-weight:600" id="chipName">Ammar</div>
+            <div style="color:var(--muted); font-size:11.5px" id="chipSubject">أضف بياناتك في الإعدادات</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="page-dashboard">
+      <div class="designer-card">
+        <div class="designer-avatar">AY</div>
+        <div class="designer-info">
+          <div class="designer-name">Ammar Yasser Yousri</div>
+          <div class="designer-role">Designer of Knowledge AI · Teacher of English Language</div>
+          <div class="designer-badges">
+            <span class="designer-badge"><span class="dot">●</span> ESL Trainer — National &amp; International Students</span>
+            <span class="designer-badge"><span class="dot">●</span> IELTS Trainer</span>
+            <span class="designer-badge"><span class="dot">●</span> Accredited Teacher &amp; Instructor — British Council</span>
+            <span class="designer-badge"><span class="dot">●</span> TEFL &amp; TESOL Certified</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid cols-3">
+        <div class="stat-card">
+          <div class="stat-num" id="statPrompts">0</div>
+          <div class="stat-label">Prompt متاح في المكتبة</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statFavs">0</div>
+          <div class="stat-label">في المفضلة</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="statCats">0</div>
+          <div class="stat-label">تصنيف تعليمي</div>
+        </div>
+      </div>
+
+      <div class="section-title">ابدأ بسرعة</div>
+      <div class="grid cols-3">
+        <div class="panel" style="cursor:pointer" onclick="goPage('library')">
+          <div style="font-size:22px">🎯</div>
+          <div style="font-weight:700; margin-top:8px">تصفّح الـ Prompts</div>
+          <div style="color:var(--muted); font-size:13px; margin-top:4px">جاهزة لخطط الدروس، الأنشطة، والتقارير</div>
+        </div>
+        <div class="panel" style="cursor:pointer" onclick="goPage('generator')">
+          <div style="font-size:22px">🧠</div>
+          <div style="font-weight:700; margin-top:8px">ولّد بالذكاء الاصطناعي</div>
+          <div style="color:var(--muted); font-size:13px; margin-top:4px">اكتب طلبك وخليه يجهّز المحتوى فورًا</div>
+        </div>
+        <div class="panel" style="cursor:pointer" onclick="goPage('timer')">
+          <div style="font-size:22px">⏱</div>
+          <div style="font-weight:700; margin-top:8px">مؤقّت الحصة</div>
+          <div style="color:var(--muted); font-size:13px; margin-top:4px">لأنشطة الفريق والاختبارات السريعة</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIBRARY -->
+    <section class="page" id="page-library">
+      <div class="search-row">
+        <input class="search-input" id="librarySearch" placeholder="ابحث في المكتبة… (مثال: تقييم، ورقة عمل، مقابلة)" />
+      </div>
+      <div class="search-row" id="categoryChips"></div>
+      <div class="grid cols-3" id="libraryGrid"></div>
+    </section>
+
+    <!-- AI GENERATOR -->
+    <section class="page" id="page-generator">
+      <div class="panel">
+        <label class="field-label">وصف ما تحتاجه</label>
+        <textarea id="genInput" placeholder="مثال: خطة درس لمدة 10 دقائق لتدريس درس الكسور لطلاب الصف الثالث باستخدام السبورة الذكية"></textarea>
+        <button class="btn btn-primary" style="margin-top:14px" id="genBtn">✨ ولّد المحتوى</button>
+        <div class="output-box" id="genOutput" style="display:none"></div>
+      </div>
+    </section>
+
+    <!-- AI TOOLS DIRECTORY -->
+    <section class="page" id="page-ai-tools">
+      <div class="grid cols-3" id="aiToolsGrid"></div>
+    </section>
+
+    <!-- INTERACTIVE ACTIVITIES -->
+    <section class="page" id="page-activities">
+      <div class="panel">
+        <div class="grid cols-2">
+          <div>
+            <label class="field-label">نوع النشاط</label>
+            <select id="actType">
+              <option value="نشاط مطابقة (Matching)">نشاط مطابقة (Matching)</option>
+              <option value="نشاط ترتيب (Sequencing)">نشاط ترتيب (Sequencing)</option>
+              <option value="حوار تمثيلي (Role-play)">حوار تمثيلي (Role-play)</option>
+              <option value="لعبة أسئلة سريعة (Quick-fire)">لعبة أسئلة سريعة (Quick-fire)</option>
+              <option value="نشاط جماعي (Team Challenge)">نشاط جماعي (Team Challenge)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">المادة</label>
+            <input type="text" id="actSubject" placeholder="مثال: لغة إنجليزية" />
+          </div>
+          <div>
+            <label class="field-label">الموضوع</label>
+            <input type="text" id="actTopic" placeholder="مثال: أفعال الحركة" />
+          </div>
+          <div>
+            <label class="field-label">الصف / المستوى</label>
+            <input type="text" id="actGrade" placeholder="مثال: الصف الثالث" />
+          </div>
+          <div>
+            <label class="field-label">الوقت المتاح (دقيقة)</label>
+            <input type="number" id="actTime" value="10" min="3" max="60" />
+          </div>
+          <div>
+            <label class="field-label">عدد الطلاب</label>
+            <input type="number" id="actStudents" value="20" min="1" max="60" />
+          </div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:16px" id="actBtn">🎨 صمّم النشاط</button>
+        <div class="output-box" id="actOutput" style="display:none"></div>
+      </div>
+    </section>
+
+    <!-- EDUCATIONAL GAMES -->
+    <section class="page" id="page-games">
+      <div id="gamesHub" class="grid cols-2">
+        <div class="game-hub-card" onclick="goPage('game-memory')">
+          <div style="font-size:26px">🧩</div>
+          <div style="font-weight:700; margin-top:8px; font-family:'Lora',serif">لعبة الذاكرة (Memory Match)</div>
+          <div style="color:var(--muted); font-size:13px; margin-top:4px">الطلاب يطابقون المصطلح بتعريفه — تُبنى تلقائياً من موضوعك</div>
+        </div>
+        <div class="game-hub-card" onclick="goPage('game-quiz')">
+          <div style="font-size:26px">🎯</div>
+          <div style="font-weight:700; margin-top:8px; font-family:'Lora',serif">اختبار تفاعلي (Quiz Game)</div>
+          <div style="color:var(--muted); font-size:13px; margin-top:4px">أسئلة اختيار من متعدد تُعرض واحدة تلو الأخرى مع نتيجة فورية</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMORY MATCH GAME -->
+    <section class="page" id="page-game-memory">
+      <div class="panel" id="memorySetup">
+        <button class="btn btn-ghost" onclick="goPage('games')">← رجوع للألعاب</button>
+        <div class="grid cols-2" style="margin-top:16px">
+          <div>
+            <label class="field-label">المادة</label>
+            <input type="text" id="memSubject" placeholder="مثال: علوم" />
+          </div>
+          <div>
+            <label class="field-label">الموضوع</label>
+            <input type="text" id="memTopic" placeholder="مثال: أجزاء النبات" />
+          </div>
+          <div>
+            <label class="field-label">الصف / المستوى</label>
+            <input type="text" id="memGrade" placeholder="مثال: الصف الرابع" />
+          </div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:16px" id="memBtn">🧩 جهّز اللعبة</button>
+      </div>
+      <div class="panel" id="memoryPlay" style="display:none; margin-top:16px">
+        <div class="memory-stats">
+          <div>المحاولات: <b id="memMoves">0</b></div>
+          <div>المطابقات: <b id="memMatches">0/6</b></div>
+        </div>
+        <div class="memory-grid" id="memoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ GAME -->
+    <section class="page" id="page-game-quiz">
+      <div class="panel" id="quizGameSetup">
+        <button class="btn btn-ghost" onclick="goPage('games')">← رجوع للألعاب</button>
+        <div class="grid cols-2" style="margin-top:16px">
+          <div>
+            <label class="field-label">المادة</label>
+            <input type="text" id="qgSubject" placeholder="مثال: دراسات اجتماعية" />
+          </div>
+          <div>
+            <label class="field-label">الموضوع</label>
+            <input type="text" id="qgTopic" placeholder="مثال: الثورة الصناعية" />
+          </div>
+          <div>
+            <label class="field-label">الصف / المستوى</label>
+            <input type="text" id="qgGrade" placeholder="مثال: الصف الخامس" />
+          </div>
+          <div>
+            <label class="field-label">عدد الأسئلة</label>
+            <input type="number" id="qgCount" value="5" min="3" max="10" />
+          </div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:16px" id="qgBtn">🎯 ابدأ اللعبة</button>
+      </div>
+      <div class="panel" id="quizGamePlay" style="display:none; margin-top:16px">
+        <div class="quiz-progress"><div class="quiz-progress-bar" id="qgProgressBar" style="width:0%"></div></div>
+        <div id="qgBody"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ GENERATOR -->
+    <section class="page" id="page-quiz">
+      <div class="panel">
+        <div class="grid cols-2">
+          <div>
+            <label class="field-label">المادة</label>
+            <input type="text" id="quizSubject" placeholder="مثال: علوم" />
+          </div>
+          <div>
+            <label class="field-label">الموضوع</label>
+            <input type="text" id="quizTopic" placeholder="مثال: دورة الماء" />
+          </div>
+          <div>
+            <label class="field-label">الصف / المستوى</label>
+            <input type="text" id="quizGrade" placeholder="مثال: الصف الثالث" />
+          </div>
+          <div>
+            <label class="field-label">عدد الأسئلة</label>
+            <input type="number" id="quizCount" value="5" min="3" max="15" />
+          </div>
+          <div>
+            <label class="field-label">نوع الأسئلة</label>
+            <select id="quizType">
+              <option value="اختيار من متعدد">اختيار من متعدد</option>
+              <option value="أكمل الفراغ">أكمل الفراغ</option>
+              <option value="منوّع (اختيار من متعدد + أكمل الفراغ)">منوّع</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:16px" id="quizBtn">❓ ولّد الاختبار</button>
+        <div class="output-box" id="quizOutput" style="display:none"></div>
+      </div>
+    </section>
+
+    <!-- TIMER -->
+    <section class="page" id="page-timer">
+      <div class="panel" style="max-width:520px; margin:0 auto; text-align:center;">
+        <div class="timer-display" id="timerDisplay">05:00</div>
+        <div class="timer-presets">
+          <button class="preset-btn" data-secs="60">1 دقيقة</button>
+          <button class="preset-btn" data-secs="180">3 دقائق</button>
+          <button class="preset-btn" data-secs="300">5 دقائق</button>
+          <button class="preset-btn" data-secs="600">10 دقائق</button>
+        </div>
+        <div class="timer-controls">
+          <button class="btn btn-primary" id="timerStart">▶ ابدأ</button>
+          <button class="btn btn-ghost" id="timerReset">↺ إعادة</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAVORITES -->
+    <section class="page" id="page-favorites">
+      <div class="grid cols-3" id="favGrid"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="page" id="page-settings">
+      <div class="panel" style="max-width:480px">
+        <label class="field-label">الاسم</label>
+        <input type="text" id="setName" />
+        <label class="field-label">المادة</label>
+        <input type="text" id="setSubject" placeholder="مثال: رياضيات، علوم، لغة إنجليزية، دراسات اجتماعية" />
+        <label class="field-label">الصف / المرحلة</label>
+        <input type="text" id="setGrade" placeholder="مثال: الصف الثالث الابتدائي" />
+        <label class="field-label">المدرسة (اختياري)</label>
+        <input type="text" id="setSchool" />
+        <button class="btn btn-primary" style="margin-top:16px" id="saveProfileBtn">💾 حفظ الملف الشخصي</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------------- DATA ---------------- */
+const PROMPTS = [
+  { id:"p1", cat:"تخطيط الدروس", title:"خطة درس بنموذج Deep Learning", body:"صمّم خطة درس (مدتها [الوقت] دقيقة) لتدريس [الموضوع] في مادة [المادة] لطلاب [الصف]، تتضمن الهدف، خطوات التنفيذ، دور المعلم والطلاب، والتقييم." },
+  { id:"p2", cat:"تخطيط الدروس", title:"نشاط تفاعلي للسبورة الذكية", body:"اقترح نشاطاً تفاعلياً على السبورة الذكية لمراجعة [الموضوع] في مادة [المادة] لمدة [الوقت] دقيقة لعدد [عدد الطلاب] طالب." },
+  { id:"p3", cat:"تخطيط الدروس", title:"تبسيط موضوع صعب", body:"اشرح [الموضوع] في مادة [المادة] بطريقة مبسطة لطلاب الصف [الصف]، مع 3 أمثلة و3 تدريبات قصيرة." },
+  { id:"p4", cat:"الأنشطة الصفية", title:"جمل \"صح أو غلط\" للمراجعة", body:"اكتب 6 عبارات نصفها صحيح ونصفها به خطأ شائع في [الموضوع]، ليصححها الطلاب شفهياً." },
+  { id:"p5", cat:"الأنشطة الصفية", title:"نشاط جماعي سريع", body:"اقترح نشاطاً جماعياً (5 دقائق) لتثبيت [الموضوع] في مادة [المادة] بدون أدوات إضافية." },
+  { id:"p6", cat:"التقييم", title:"اختبار قصير (Quiz)", body:"جهّز اختباراً قصيراً من [عدد] أسئلة اختيار من متعدد حول [الموضوع] في مادة [المادة] لطلاب [الصف]، مع مفتاح الإجابة." },
+  { id:"p7", cat:"التقييم", title:"معايير تقييم (Rubric)", body:"اكتب معايير تقييم (rubric) من 4 مستويات لتقييم [نوع النشاط أو المشروع] في مادة [المادة] لطلاب [الصف]." },
+  { id:"p8", cat:"التقييم", title:"تقرير أداء طالب", body:"صِغ فقرة تقرير مهني عن أداء طالب في مادة [المادة]، بناءً على الملاحظات التالية: [الملاحظات]." },
+  { id:"p9", cat:"إدارة الصف", title:"أنشطة لضبط الانتباه", body:"اقترح 3 أنشطة قصيرة لضبط انتباه طلاب [الصف] في منتصف الحصة دون أدوات إضافية." },
+  { id:"p10", cat:"إدارة الصف", title:"تعديلات لذوي الاحتياجات", body:"اقترح تعديلات بسيطة على نشاط [وصف النشاط] في مادة [المادة] لتناسب طالباً يواجه صعوبة في [نوع الصعوبة]." },
+  { id:"p11", cat:"المواد التعليمية", title:"ورقة عمل (Worksheet)", body:"صمّم ورقة عمل من صفحة واحدة حول [الموضوع] في مادة [المادة] لطلاب [الصف]، تتضمن 3 أنواع تدريبات مختلفة." },
+  { id:"p12", cat:"المواد التعليمية", title:"خريطة مفاهيم (Concept Map)", body:"اقترح محتوى خريطة مفاهيم توضح العلاقة بين [المفاهيم] في مادة [المادة] لمنهج [اسم المنهج]." },
+  { id:"p13", cat:"المواد التعليمية", title:"عرض تقديمي مختصر", body:"اقترح مخطط عرض تقديمي من 6 شرائح لتقديم [الموضوع] في مادة [المادة] لطلاب [الصف]." },
+  { id:"p14", cat:"التطوير المهني", title:"تحضير لمقابلة وظيفية", body:"اكتب 5 أسئلة متوقعة في مقابلة تدريس لمادة [المادة] بمدرسة في [الدولة/النوع] مع نموذج إجابة قوية لكل سؤال، بناءً على خبرة [عدد السنوات] سنة." },
+  { id:"p15", cat:"التطوير المهني", title:"صياغة خطاب تقديم (Cover Letter)", body:"اكتب خطاب تقديم احترافي لوظيفة معلم مادة [المادة]، يبرز خبرة [عدد السنوات] سنة وشهادة [الشهادة]." },
+  { id:"p16", cat:"التواصل مع أولياء الأمور", title:"رسالة لولي الأمر", body:"اكتب رسالة مهذبة ومهنية لولي أمر عن [موضوع الرسالة: تقدم/سلوك/غياب] لطالب في مادة [المادة]." },
+];
+const CATEGORIES = [...new Set(PROMPTS.map(p => p.cat))];
+
+const AI_TOOLS = [
+  { icon:"✳️", name:"Claude", desc:"الأفضل لكتابة خطط الدروس الطويلة، التقارير، وتحليل النصوص التعليمية بعمق.", url:"https://claude.ai" },
+  { icon:"💬", name:"ChatGPT", desc:"سريع ومتعدد الاستخدامات لأي سؤال تعليمي أو صياغة محتوى يومي.", url:"https://chatgpt.com" },
+  { icon:"🔷", name:"Gemini", desc:"جيد لتلخيص الفيديوهات والمستندات الطويلة والتكامل مع Google Docs.", url:"https://gemini.google.com" },
+  { icon:"🔍", name:"Perplexity", desc:"للبحث السريع عن معلومات محدثة مع ذكر المصادر.", url:"https://www.perplexity.ai" },
+  { icon:"🎨", name:"Canva AI", desc:"لتصميم عروض تقديمية وملصقات صفية جاهزة بضغطات قليلة.", url:"https://www.canva.com" },
+  { icon:"🏫", name:"MagicSchool AI", desc:"مجموعة أدوات مخصصة للمعلمين: خطط دروس، رسائل لأولياء الأمور، وتبسيط النصوص.", url:"https://www.magicschool.ai" },
+  { icon:"📖", name:"Diffit", desc:"يبسّط أي نص لمستويات قرائية مختلفة تلقائياً.", url:"https://diffit.me" },
+  { icon:"🗒️", name:"NotebookLM", desc:"يحوّل ملفاتك ومستنداتك إلى ملخصات وأسئلة تفاعلية.", url:"https://notebooklm.google.com" },
+  { icon:"🕹️", name:"Curipod", desc:"لعمل عروض تفاعلية تصويتية مباشرة مع الطلاب.", url:"https://curipod.com" },
+];
+
+let state = {
+  profile: { name: "Ammar", subject: "", grade: "", school: "Al-Motaqadimah Schools" },
+  favorites: [],
+  theme: "light",
+};
+let activeCategory = "all";
+
+/* ---------------- STORAGE ---------------- */
+async function loadState() {
+  try {
+    const p = await window.storage.get("profile");
+    if (p && p.value) state.profile = JSON.parse(p.value);
+  } catch(e) {}
+  try {
+    const f = await window.storage.get("favorites");
+    if (f && f.value) state.favorites = JSON.parse(f.value);
+  } catch(e) {}
+  try {
+    const t = await window.storage.get("theme");
+    if (t && t.value) state.theme = t.value;
+  } catch(e) {}
+  applyTheme(state.theme);
+  fillProfileUI();
+  fillSettingsForm();
+}
+async function saveProfile() {
+  try { await window.storage.set("profile", JSON.stringify(state.profile)); } catch(e) { console.error(e); }
+}
+async function saveFavorites() {
+  try { await window.storage.set("favorites", JSON.stringify(state.favorites)); } catch(e) { console.error(e); }
+}
+async function saveTheme() {
+  try { await window.storage.set("theme", state.theme); } catch(e) { console.error(e); }
+}
+
+/* ---------------- UI HELPERS ---------------- */
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1800);
+}
+function fillProfileUI() {
+  document.getElementById("chipName").textContent = state.profile.name || "معلّم";
+  const parts = [state.profile.subject, state.profile.grade].filter(Boolean);
+  document.getElementById("chipSubject").textContent = parts.length ? parts.join(" · ") : "أضف بياناتك في الإعدادات";
+  document.getElementById("avatarInitial").textContent = (state.profile.name || "T").charAt(0).toUpperCase();
+}
+function fillSettingsForm() {
+  document.getElementById("setName").value = state.profile.name || "";
+  document.getElementById("setSubject").value = state.profile.subject || "";
+  document.getElementById("setGrade").value = state.profile.grade || "";
+  document.getElementById("setSchool").value = state.profile.school || "";
+}
+function applyTheme(theme) {
+  document.body.setAttribute("data-theme", theme);
+  document.getElementById("themeToggle").textContent = theme === "dark" ? "☀️" : "🌙";
+}
+
+function goPage(name) {
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById("page-" + name).classList.add("active");
+  document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+  const navBtn = document.querySelector(`.nav-item[data-page="${name}"]`);
+  if (navBtn) navBtn.classList.add("active");
+  const titles = {
+    dashboard: ["لوحة التحكم", "أهلاً بيك من جديد 👋"],
+    library: ["مكتبة الـ Prompts", "جاهزة للنسخ والاستخدام المباشر"],
+    generator: ["AI Generator", "اكتب طلبك وخليه يولّد لك المحتوى"],
+    "ai-tools": ["أدوات الذكاء الاصطناعي", "أهم أدوات AI اللي تفيدك في التدريس"],
+    activities: ["الأنشطة التفاعلية", "صمّم نشاطاً جاهزاً للتنفيذ في دقائق"],
+    games: ["الألعاب التعليمية", "اختر لعبة وخليها تتولّد من موضوعك"],
+    "game-memory": ["لعبة الذاكرة", "طابق كل مصطلح بتعريفه"],
+    "game-quiz": ["اختبار تفاعلي", "أجب وشوف نتيجتك فورًا"],
+    quiz: ["مولّد الاختبارات", "اختبار جاهز خلال ثوانٍ"],
+    timer: ["مؤقّت الحصة", "للأنشطة الجماعية والاختبارات السريعة"],
+    favorites: ["المفضلة", "أهم الـ Prompts اللي بتستخدمها كتير"],
+    settings: ["الملف الشخصي", "بياناتك تُستخدم تلقائياً في الأدوات"],
+  };
+  document.getElementById("pageTitle").textContent = titles[name][0];
+  document.getElementById("pageSub").textContent = titles[name][1];
+  if (name === "library") renderLibrary();
+  if (name === "favorites") renderFavorites();
+  if (name === "dashboard") renderDashboard();
+  if (name === "ai-tools") renderAiTools();
+}
+
+/* ---------------- LIBRARY ---------------- */
+function promptCardHTML(p) {
+  const isFav = state.favorites.includes(p.id);
+  return `
+  <div class="prompt-card">
+    <span class="prompt-tag">${p.cat}</span>
+    <div class="prompt-title">${p.title}</div>
+    <div class="prompt-body">${p.body}</div>
+    <div class="prompt-actions">
+      <button class="btn btn-ghost" onclick="copyPrompt('${p.id}')">📋 نسخ</button>
+      <button class="btn btn-gold" onclick="sendToGenerator('${p.id}')">✨ استخدم في AI</button>
+      <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFavorite('${p.id}')">${isFav ? '★' : '☆'}</button>
+    </div>
+  </div>`;
+}
+function renderCategoryChips() {
+  const el = document.getElementById("categoryChips");
+  let html = `<button class="filter-chip ${activeCategory === 'all' ? 'active' : ''}" onclick="setCategory('all')">الكل</button>`;
+  CATEGORIES.forEach(c => {
+    html += `<button class="filter-chip ${activeCategory === c ? 'active' : ''}" onclick="setCategory('${c}')">${c}</button>`;
+  });
+  el.innerHTML = html;
+}
+function setCategory(cat) { activeCategory = cat; renderLibrary(); }
+function renderLibrary() {
+  renderCategoryChips();
+  const query = (document.getElementById("librarySearch").value || "").toLowerCase();
+  let list = PROMPTS.filter(p => activeCategory === "all" || p.cat === activeCategory);
+  if (query) list = list.filter(p => (p.title + p.body + p.cat).toLowerCase().includes(query));
+  const grid = document.getElementById("libraryGrid");
+  grid.innerHTML = list.length ? list.map(promptCardHTML).join("") :
+    `<div class="empty-state" style="grid-column:1/-1"><div class="icon">🔍</div>لا توجد نتائج مطابقة</div>`;
+}
+function renderFavorites() {
+  const list = PROMPTS.filter(p => state.favorites.includes(p.id));
+  const grid = document.getElementById("favGrid");
+  grid.innerHTML = list.length ? list.map(promptCardHTML).join("") :
+    `<div class="empty-state" style="grid-column:1/-1"><div class="icon">⭐</div>لسه ما ضفتش أي Prompt للمفضلة</div>`;
+}
+function renderDashboard() {
+  document.getElementById("statPrompts").textContent = PROMPTS.length;
+  document.getElementById("statFavs").textContent = state.favorites.length;
+  document.getElementById("statCats").textContent = CATEGORIES.length;
+}
+function renderAiTools() {
+  const grid = document.getElementById("aiToolsGrid");
+  grid.innerHTML = AI_TOOLS.map(t => `
+    <div class="tool-card">
+      <div class="tool-icon">${t.icon}</div>
+      <div class="tool-name">${t.name}</div>
+      <div class="tool-desc">${t.desc}</div>
+      <a class="tool-link" href="${t.url}" target="_blank" rel="noopener">فتح الأداة ↗</a>
+    </div>`).join("");
+}
+async function toggleFavorite(id) {
+  if (state.favorites.includes(id)) {
+    state.favorites = state.favorites.filter(f => f !== id);
+  } else {
+    state.favorites.push(id);
+  }
+  await saveFavorites();
+  renderLibrary();
+  renderFavorites();
+  renderDashboard();
+}
+function copyPrompt(id) {
+  const p = PROMPTS.find(x => x.id === id);
+  navigator.clipboard.writeText(p.body).then(() => showToast("تم نسخ الـ Prompt ✅"));
+}
+function sendToGenerator(id) {
+  const p = PROMPTS.find(x => x.id === id);
+  document.getElementById("genInput").value = p.body;
+  goPage("generator");
+}
+
+/* ---------------- AI CALLS ---------------- */
+async function callClaude(userPrompt) {
+  const response = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "claude-sonnet-4-6",
+      max_tokens: 1000,
+      messages: [{ role: "user", content: userPrompt }],
+    }),
+  });
+  const data = await response.json();
+  return (data.content || []).map(b => b.text || "").join("\n");
+}
+
+document.getElementById("genBtn").addEventListener("click", async () => {
+  const input = document.getElementById("genInput").value.trim();
+  if (!input) { showToast("اكتب طلبك أولاً"); return; }
+  const out = document.getElementById("genOutput");
+  out.style.display = "block";
+  out.innerHTML = `<span class="loading-dots">جاري التوليد<span>.</span><span>.</span><span>.</span></span>`;
+  try {
+    const subjectLine = state.profile.subject ? `المادة: ${state.profile.subject}. ` : "";
+    const gradeLine = state.profile.grade ? `الصف/المرحلة: ${state.profile.grade}. ` : "";
+    const context = `أنت مساعد تصميم تعليمي لمعلم. اسم المعلم: ${state.profile.name}. ${subjectLine}${gradeLine}اكتب الرد بتنسيق واضح ومنظم، وبالعربية ما لم يطلب المعلم غير ذلك.\n\nطلب المعلم:\n${input}`;
+    const result = await callClaude(context);
+    out.textContent = result || "تعذّر توليد رد، حاول مرة أخرى.";
+  } catch (e) {
+    out.textContent = "حدث خطأ أثناء الاتصال بالخدمة. حاول مرة أخرى.";
+  }
+});
+
+document.getElementById("quizBtn").addEventListener("click", async () => {
+  const subject = document.getElementById("quizSubject").value.trim();
+  const topic = document.getElementById("quizTopic").value.trim();
+  const grade = document.getElementById("quizGrade").value.trim();
+  const count = document.getElementById("quizCount").value || 5;
+  const type = document.getElementById("quizType").value;
+  if (!topic) { showToast("اكتب الموضوع أولاً"); return; }
+  const out = document.getElementById("quizOutput");
+  out.style.display = "block";
+  out.innerHTML = `<span class="loading-dots">جاري التوليد<span>.</span><span>.</span><span>.</span></span>`;
+  try {
+    const subjectPart = subject ? `في مادة "${subject}" ` : "";
+    const prompt = `أنت معلم خبير. جهّز اختباراً من ${count} سؤال بنوع "${type}" ${subjectPart}حول موضوع "${topic}" لطلاب المستوى/الصف "${grade}". أضف مفتاح الإجابة في النهاية. اكتب الاختبار بالكامل باللغة العربية.`;
+    const result = await callClaude(prompt);
+    out.textContent = result || "تعذّر توليد الاختبار، حاول مرة أخرى.";
+  } catch (e) {
+    out.textContent = "حدث خطأ أثناء الاتصال بالخدمة. حاول مرة أخرى.";
+  }
+});
+
+/* ---------------- JSON helper (AI sometimes wraps JSON in code fences) ---------------- */
+function extractJSON(text) {
+  const cleaned = text.replace(/```json/gi, "").replace(/```/g, "").trim();
+  const start = cleaned.indexOf("[");
+  const end = cleaned.lastIndexOf("]");
+  if (start === -1 || end === -1) throw new Error("no JSON array found");
+  return JSON.parse(cleaned.slice(start, end + 1));
+}
+
+/* ---------------- INTERACTIVE ACTIVITIES ---------------- */
+document.getElementById("actBtn").addEventListener("click", async () => {
+  const type = document.getElementById("actType").value;
+  const subject = document.getElementById("actSubject").value.trim();
+  const topic = document.getElementById("actTopic").value.trim();
+  const grade = document.getElementById("actGrade").value.trim();
+  const time = document.getElementById("actTime").value || 10;
+  const students = document.getElementById("actStudents").value || 20;
+  if (!topic) { showToast("اكتب الموضوع أولاً"); return; }
+  const out = document.getElementById("actOutput");
+  out.style.display = "block";
+  out.innerHTML = `<span class="loading-dots">جاري التصميم<span>.</span><span>.</span><span>.</span></span>`;
+  try {
+    const prompt = `أنت مصمم تعليمي مبدع. صمّم "${type}" لمدة ${time} دقيقة لتدريس موضوع "${topic}" في مادة "${subject}" لطلاب "${grade}" (عدد الطلاب: ${students}). اكتب: الهدف، خطوات التنفيذ بالتفصيل، دور المعلم، دور الطلاب، وطريقة التقييم. اكتب الرد بالعربية بتنسيق منظم وواضح.`;
+    const result = await callClaude(prompt);
+    out.textContent = result || "تعذّر تصميم النشاط، حاول مرة أخرى.";
+  } catch (e) {
+    out.textContent = "حدث خطأ أثناء الاتصال بالخدمة. حاول مرة أخرى.";
+  }
+});
+
+/* ---------------- MEMORY MATCH GAME ---------------- */
+let memState = { cards: [], flipped: [], matched: 0, moves: 0, lock: false };
+document.getElementById("memBtn").addEventListener("click", async () => {
+  const subject = document.getElementById("memSubject").value.trim();
+  const topic = document.getElementById("memTopic").value.trim();
+  const grade = document.getElementById("memGrade").value.trim();
+  if (!topic) { showToast("اكتب الموضوع أولاً"); return; }
+  const btn = document.getElementById("memBtn");
+  btn.textContent = "جاري التجهيز...";
+  btn.disabled = true;
+  try {
+    const prompt = `أنت معلم خبير. أعطني بالضبط 6 أزواج (مصطلح + تعريف قصير جداً لا يتجاوز 6 كلمات) عن موضوع "${topic}" في مادة "${subject}" لطلاب "${grade}". أعد الرد بصيغة JSON فقط بدون أي نص إضافي، بهذا الشكل بالضبط: [{"term":"...","definition":"..."}, ...]`;
+    const raw = await callClaude(prompt);
+    const pairs = extractJSON(raw).slice(0, 6);
+    if (pairs.length < 4) throw new Error("not enough pairs");
+    startMemoryGame(pairs);
+  } catch (e) {
+    showToast("حصل خطأ في التجهيز، حاول موضوعاً أوضح");
+  }
+  btn.textContent = "🧩 جهّز اللعبة";
+  btn.disabled = false;
+});
+function startMemoryGame(pairs) {
+  let cards = [];
+  pairs.forEach((p, i) => {
+    cards.push({ key: i, text: p.term, id: "t" + i });
+    cards.push({ key: i, text: p.definition, id: "d" + i });
+  });
+  cards = cards.sort(() => Math.random() - 0.5);
+  memState = { cards, flipped: [], matched: 0, moves: 0, lock: false };
+  document.getElementById("memorySetup").style.display = "none";
+  document.getElementById("memoryPlay").style.display = "block";
+  document.getElementById("memMoves").textContent = "0";
+  document.getElementById("memMatches").textContent = `0/${pairs.length}`;
+  renderMemoryGrid();
+}
+function renderMemoryGrid() {
+  const grid = document.getElementById("memoryGrid");
+  grid.innerHTML = memState.cards.map((c, idx) => {
+    const isFlipped = memState.flipped.some(f => f.idx === idx);
+    const isMatched = c.matched;
+    let cls = "memory-card";
+    if (isMatched) cls += " matched";
+    else if (isFlipped) cls += " flipped";
+    return `<div class="${cls}" onclick="flipMemoryCard(${idx})">${(isFlipped || isMatched) ? c.text : "؟"}</div>`;
+  }).join("");
+}
+function flipMemoryCard(idx) {
+  if (memState.lock) return;
+  const card = memState.cards[idx];
+  if (card.matched || memState.flipped.some(f => f.idx === idx)) return;
+  memState.flipped.push({ idx, key: card.key });
+  renderMemoryGrid();
+  if (memState.flipped.length === 2) {
+    memState.moves++;
+    document.getElementById("memMoves").textContent = memState.moves;
+    memState.lock = true;
+    const [a, b] = memState.flipped;
+    if (a.key === b.key) {
+      memState.cards[a.idx].matched = true;
+      memState.cards[b.idx].matched = true;
+      memState.matched++;
+      document.getElementById("memMatches").textContent = `${memState.matched}/${memState.cards.length / 2}`;
+      memState.flipped = [];
+      memState.lock = false;
+      renderMemoryGrid();
+      if (memState.matched === memState.cards.length / 2) {
+        setTimeout(() => showToast("أحسنت! تم مطابقة كل الأزواج 🎉"), 300);
+      }
+    } else {
+      setTimeout(() => {
+        memState.flipped = [];
+        memState.lock = false;
+        renderMemoryGrid();
+      }, 900);
+    }
+  }
+}
+
+/* ---------------- QUIZ GAME ---------------- */
+let qgState = { questions: [], current: 0, score: 0, answered: false };
+document.getElementById("qgBtn").addEventListener("click", async () => {
+  const subject = document.getElementById("qgSubject").value.trim();
+  const topic = document.getElementById("qgTopic").value.trim();
+  const grade = document.getElementById("qgGrade").value.trim();
+  const count = document.getElementById("qgCount").value || 5;
+  if (!topic) { showToast("اكتب الموضوع أولاً"); return; }
+  const btn = document.getElementById("qgBtn");
+  btn.textContent = "جاري التجهيز...";
+  btn.disabled = true;
+  try {
+    const prompt = `أنت معلم خبير. جهّز ${count} أسئلة اختيار من متعدد (4 اختيارات لكل سؤال) عن موضوع "${topic}" في مادة "${subject}" لطلاب "${grade}". أعد الرد بصيغة JSON فقط بدون أي نص إضافي بهذا الشكل بالضبط: [{"question":"...","options":["...","...","...","..."],"correct":0}]  حيث correct هو رقم فهرس الإجابة الصحيحة (0 إلى 3).`;
+    const raw = await callClaude(prompt);
+    const questions = extractJSON(raw);
+    if (!questions.length) throw new Error("empty");
+    startQuizGame(questions);
+  } catch (e) {
+    showToast("حصل خطأ في التجهيز، حاول موضوعاً أوضح");
+  }
+  btn.textContent = "🎯 ابدأ اللعبة";
+  btn.disabled = false;
+});
+function startQuizGame(questions) {
+  qgState = { questions, current: 0, score: 0, answered: false };
+  document.getElementById("quizGameSetup").style.display = "none";
+  document.getElementById("quizGamePlay").style.display = "block";
+  renderQuizGame();
+}
+function renderQuizGame() {
+  const { questions, current } = qgState;
+  const pct = Math.round((current / questions.length) * 100);
+  document.getElementById("qgProgressBar").style.width = pct + "%";
+  const q = questions[current];
+  const body = document.getElementById("qgBody");
+  body.innerHTML = `
+    <div style="font-size:12.5px; color:var(--muted); margin-bottom:6px">سؤال ${current + 1} من ${questions.length}</div>
+    <div class="quiz-question">${q.question}</div>
+    ${q.options.map((opt, i) => `<button class="quiz-option" onclick="answerQuiz(${i})">${opt}</button>`).join("")}
+  `;
+}
+function answerQuiz(i) {
+  if (qgState.answered) return;
+  qgState.answered = true;
+  const q = qgState.questions[qgState.current];
+  const opts = document.querySelectorAll("#qgBody .quiz-option");
+  opts.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === q.correct) btn.classList.add("correct");
+    else if (idx === i) btn.classList.add("wrong");
+  });
+  if (i === q.correct) qgState.score++;
+  setTimeout(() => {
+    qgState.current++;
+    qgState.answered = false;
+    if (qgState.current >= qgState.questions.length) {
+      renderQuizGameEnd();
+    } else {
+      renderQuizGame();
+    }
+  }, 1100);
+}
+function renderQuizGameEnd() {
+  document.getElementById("qgProgressBar").style.width = "100%";
+  const total = qgState.questions.length;
+  document.getElementById("qgBody").innerHTML = `
+    <div class="quiz-score-screen">
+      <div class="quiz-score-num">${qgState.score}/${total}</div>
+      <div style="color:var(--muted); margin:8px 0 20px">نتيجتك في هذا الاختبار</div>
+      <button class="btn btn-primary" onclick="goPage('games')">تم ✓</button>
+    </div>
+  `;
+}
+
+/* ---------------- TIMER ---------------- */
+let timerSecs = 300, timerInterval = null, timerRunning = false;
+function renderTimer() {
+  const m = Math.floor(timerSecs / 60).toString().padStart(2, "0");
+  const s = (timerSecs % 60).toString().padStart(2, "0");
+  document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+}
+document.querySelectorAll(".preset-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    clearInterval(timerInterval); timerRunning = false;
+    timerSecs = parseInt(btn.dataset.secs, 10);
+    renderTimer();
+    document.getElementById("timerStart").textContent = "▶ ابدأ";
+  });
+});
+document.getElementById("timerStart").addEventListener("click", (e) => {
+  if (timerRunning) {
+    clearInterval(timerInterval); timerRunning = false; e.target.textContent = "▶ استكمال";
+    return;
+  }
+  timerRunning = true; e.target.textContent = "⏸ إيقاف";
+  timerInterval = setInterval(() => {
+    if (timerSecs <= 0) { clearInterval(timerInterval); timerRunning = false; showToast("انتهى الوقت! ⏰"); return; }
+    timerSecs--; renderTimer();
+  }, 1000);
+});
+document.getElementById("timerReset").addEventListener("click", () => {
+  clearInterval(timerInterval); timerRunning = false;
+  timerSecs = 300; renderTimer();
+  document.getElementById("timerStart").textContent = "▶ ابدأ";
+});
+
+/* ---------------- SETTINGS ---------------- */
+document.getElementById("saveProfileBtn").addEventListener("click", async () => {
+  state.profile = {
+    name: document.getElementById("setName").value.trim() || "معلّم",
+    subject: document.getElementById("setSubject").value.trim(),
+    grade: document.getElementById("setGrade").value.trim(),
+    school: document.getElementById("setSchool").value.trim(),
+  };
+  await saveProfile();
+  fillProfileUI();
+  showToast("تم حفظ الملف الشخصي ✅");
+});
+
+/* ---------------- THEME ---------------- */
+document.getElementById("themeToggle").addEventListener("click", async () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  applyTheme(state.theme);
+  await saveTheme();
+});
+
+/* ---------------- NAV BINDINGS ---------------- */
+document.querySelectorAll(".nav-item[data-page]").forEach(btn => {
+  btn.addEventListener("click", () => goPage(btn.dataset.page));
+});
+document.getElementById("librarySearch").addEventListener("input", renderLibrary);
+
+/* ---------------- INIT ---------------- */
+loadState().then(() => {
+  renderDashboard();
+});
+</script>
+</body>
+</html>
